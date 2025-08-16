@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html 
+lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chaitanya Gosavi | Portfolio</title>
+  <meta name="description" content="Professional portfolio of Chaitanya Gosavi – Java, JavaScript, Spring Boot, React-JS. Projects, skills, education, and contact." />
+  <meta name="author" content="Chaitanya Gosavi" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-dC0jKfH9e4Wq1k+9tWm8lQe8s8m0vJq6b7oK2G9rX3m8mP5jK5j1n2gk3a2WmXv9fXv9O3+qz1Q7bVQWZfS6Eg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    :root{
+      --bg: #0b1020;
+      --panel: #11172a;
+      --text: #e6e6ee;
+      --muted: #b4b9c9;
+      --primary: #6e5ef7; /* royal purple */
+      --accent: #15b8ff;  /* aqua */
+      --brand-grad: linear-gradient(135deg, #1f2a58 0%, #6e5ef7 40%, #15b8ff 100%);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; color:var(--text); background:radial-gradient(1200px 800px at 10% -10%, rgba(110,94,247,.25), transparent 70%),
+      radial-gradient(1200px 800px at 110% 10%, rgba(21,184,255,.2), transparent 60%), var(--bg);
+      font-family:Poppins, Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+      line-height:1.65;
+    }
+
+    a{color:var(--accent); text-decoration:none}
+    a:hover{opacity:.9}
+
+    /* Navbar */
+    .nav{
+      position:sticky; top:0; z-index:1000; backdrop-filter: blur(8px);
+      background:rgba(11,16,32,.6); border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav-inner{max-width:1200px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.3px}
+    .brand .logo{width:36px; height:36px; border-radius:50%; background:var(--brand-grad); box-shadow:var(--shadow)}
+    .nav-links{display:flex; gap:22px; align-items:center}
+    .nav-links a{color:var(--text); opacity:.85; font-weight:500}
+    .nav-links a:hover{opacity:1}
+    .menu-btn{display:none; font-size:22px; border:0; background:transparent; color:var(--text)}
+
+    /* Hero */
+    .hero{max-width:1200px; margin:0 auto; padding:84px 20px 56px; display:grid; grid-template-columns:1.2fr .8fr; gap:30px; align-items:center}
+    .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); font-size:12px; text-transform:uppercase; letter-spacing:.8px}
+    .hero h1{font-size:48px; line-height:1.15; margin:12px 0}
+    .gradient{background:var(--brand-grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .subtitle{font-size:16px; color:var(--muted); max-width:680px}
+    .cta{display:flex; gap:14px; margin-top:22px}
+    .btn{padding:12px 18px; border-radius:12px; border:1px solid rgba(255,255,255,.12); color:var(--text); background:#151b2f; box-shadow:var(--shadow); cursor:pointer; font-weight:600}
+    .btn-primary{background:var(--brand-grad); border:0}
+    .socials{display:flex; gap:10px; margin-top:16px}
+    .hero-card{background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); padding:22px; border-radius:var(--radius); box-shadow:var(--shadow)}
+    .hero-card ul{list-style:none; padding:0; margin:0; display:grid; gap:10px}
+    .hero-card li{display:flex; align-items:center; gap:12px; color:var(--muted)}
+
+    /* Sections */
+    section{max-width:1200px; margin:0 auto; padding:60px 20px}
+    .section-title{font-size:28px; margin:0 0 18px}
+    .section-sub{color:var(--muted); margin-top:-6px}
+
+    /* About */
+    .about{display:grid; grid-template-columns:1fr 1fr; gap:28px}
+    .card{background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow)}
+    .profile{
+      width:100%; height:320px; border-radius:var(--radius);
+      background:radial-gradient(600px 300px at 0% 100%, rgba(110,94,247,.2), transparent 60%),
+      radial-gradient(600px 300px at 100% 0%, rgba(21,184,255,.2), transparent 60%),
+      url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop') center/cover no-repeat;
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    /* Education */
+    .timeline{position:relative; padding-left:22px}
+    .timeline:before{content:""; position:absolute; left:10px; top:0; bottom:0; width:2px; background:linear-gradient(180deg, #6e5ef7, #15b8ff)}
+    .timeline-item{position:relative; padding:16px 16px 16px 18px; margin:14px 0; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); border-radius:14px}
+    .timeline-item:before{content:""; position:absolute; left:-6px; top:22px; width:12px; height:12px; border-radius:50%; background:var(--primary); box-shadow:0 0 0 3px rgba(110,94,247,.25)}
+
+    /* Skills */
+    .skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    .skill{padding:16px; border-radius:14px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08)}
+    .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+    .tag{font-size:12px; padding:6px 10px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1)}
+    .meter{height:8px; background:#0d1224; border-radius:999px; overflow:hidden; margin-top:12px}
+    .meter > span{display:block; height:100%; background:var(--brand-grad)}
+
+    /* Projects */
+    .projects{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+    .project{padding:0; overflow:hidden}
+    .project .cover{height:180px; background:linear-gradient(135deg, rgba(110,94,247,.35), rgba(21,184,255,.35)), url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop') center/cover}
+    .project .content{padding:18px}
+    .project h3{margin:6px 0}
+    .project .pill{display:inline-block; font-size:12px; padding:6px 10px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); margin-right:8px; margin-top:6px}
+
+    /* Hobbies & Languages */
+    .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    .center{display:flex; align-items:center; gap:12px}
+
+    /* Contact */
+    .contact{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+    .contact form{display:grid; gap:12px}
+    .input{padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.1); background:#0f1426; color:var(--text)}
+    .input:focus{outline:2px solid rgba(21,184,255,.4); border-color:transparent}
+
+    /* Footer */
+    footer{padding:28px 20px; text-align:center; color:var(--muted); border-top:1px solid rgba(255,255,255,.06)}
+
+    /* Reveal Animations */
+    .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease}
+    .reveal.visible{opacity:1; transform:translateY(0)}
+
+    /* Utilities */
+    .muted{color:var(--muted)}
+    .spacer{height:10px}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr; padding-top:64px}
+      .about{grid-template-columns:1fr}
+      .projects{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      .skills-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 640px){
+      .nav-links{display:none}
+      .menu-btn{display:block}
+      .hero h1{font-size:36px}
+      .skills-grid{grid-template-columns:1fr}
+    }
+
+    /* Mobile menu */
+    .mobile-menu{display:none; position:fixed; inset:66px 10px auto 10px; background:#0f1426; border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:10px; z-index:999}
+    .mobile-menu a{display:block; padding:12px 10px; border-radius:10px; color:var(--text)}
+    .mobile-menu a:hover{background:rgba(255,255,255,.06)}
+
+    /* Back to top */
+    #backToTop{position:fixed; right:18px; bottom:18px; display:none; padding:12px 14px; border-radius:50%; border:0; background:var(--brand-grad); color:white; box-shadow:var(--shadow); cursor:pointer}
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Chaitanya <span class="gradient">Gosavi</span></span>
+      </div>
+      <button class="menu-btn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="nav-links" role="navigation" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <div>
+      <span class="chip"><i class="fa-solid fa-code"></i> Software Engineer (Entry-Level)</span>
+      <h1>Hi, I'm <span class="gradient">Chaitanya Gosavi</span></h1>
+      <p class="subtitle">I build clean, performant web apps and services. <strong class="typed" aria-label="typed expertise"></strong></p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#projects"><i class="fa-regular fa-folder-open"></i> View Projects</a>
+        <a class="btn" href="#contact"><i class="fa-regular fa-paper-plane"></i> Contact Me</a>
+      </div>
+      <div class="socials">
+        <a href="mailto:gosavichaitanya309@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+        <a href="tel:+918975402728" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
+        <a href="https://www.linkedin.com/in/chaitanya-gosavi-924859189/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      </div>
+    </div>
+    <div class="hero-card card reveal">
+      <h3>Quick Info</h3>
+      <ul>
+        <li><i class="fa-solid fa-user"></i> <strong>Name:</strong> Chaitanya Gosavi</li>
+        <li><i class="fa-solid fa-briefcase"></i> <strong>Role:</strong> Aspiring Software Engineer</li>
+        <li><i class="fa-solid fa-envelope"></i> <strong>Email:</strong> gosavichaitanya309@gmail.com</li>
+        <li><i class="fa-solid fa-square-phone"></i> <strong>Phone:</strong> +91 8975402728</li>
+        <li><i class="fa-brands fa-linkedin"></i> <strong>LinkedIn:</strong> /in/chaitanya-gosavi-924859189</li>
+        <li><i class="fa-solid fa-location-dot"></i> Pune, India</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="reveal">
+    <h2 class="section-title">About</h2>
+    <p class="section-sub">Objective & profile</p>
+    <div class="about">
+      <div class="card">
+        <p>
+          I am a skilled programmer with expertise in <strong>Java</strong> and <strong>JavaScript</strong>. Undergraduate with a degree in <strong>Computer Science</strong> and hands-on experience in software development through academic projects.
+          Seeking an <strong>entry-level software engineering</strong> position to apply coding skills and problem-solving abilities, and to contribute to innovative projects while growing within a dynamic tech company.
+        </p>
+        <div class="spacer"></div>
+        <div class="grid-3">
+          <div class="center"><i class="fa-regular fa-circle-check"></i> Clean Code</div>
+          <div class="center"><i class="fa-regular fa-circle-check"></i> Performance</div>
+          <div class="center"><i class="fa-regular fa-circle-check"></i> Collaboration</div>
+        </div>
+      </div>
+      <div class="profile" aria-label="Profile image placeholder"></div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="reveal">
+    <h2 class="section-title">Education</h2>
+    <p class="section-sub">Academic timeline</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <strong>B.Sc. in Computer Science</strong> — Pratibha College of Commerce and Computer Studies, Pune
+        <div class="muted">2021 – 2024 • CGPA: 7.4</div>
+      </div>
+      <div class="timeline-item">
+        <strong>HSC (12th)</strong> — Shri Mhalsakant Secondary & Higher Secondary School
+        <div class="muted">2021 • 75.00%</div>
+      </div>
+      <div class="timeline-item">
+        <strong>SSC (10th)</strong> — Shri Mhalsakant Secondary & Higher Secondary School
+        <div class="muted">2019 • 71.20%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="reveal">
+    <h2 class="section-title">Skills</h2>
+    <p class="section-sub">Tech I work with</p>
+    <div class="skills-grid">
+      <div class="skill card">
+        <strong>Languages & Web</strong>
+        <div class="tags">
+          <span class="tag">Java</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+        </div>
+        <div class="meter" aria-label="proficiency"><span style="width:85%"></span></div>
+      </div>
+      <div class="skill card">
+        <strong>Frameworks</strong>
+        <div class="tags">
+          <span class="tag">React-JS</span>
+          <span class="tag">Spring</span>
+          <span class="tag">Spring Boot</span>
+        </div>
+        <div class="meter"><span style="width:75%"></span></div>
+      </div>
+      <div class="skill card">
+        <strong>Databases & Tools</strong>
+        <div class="tags">
+          <span class="tag">SQL</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Eclipse</span>
+          <span class="tag">VS Code</span>
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+        </div>
+        <div class="meter"><span style="width:80%"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="reveal">
+    <h2 class="section-title">Projects</h2>
+    <p class="section-sub">Selected work</p>
+    <div class="projects">
+      <article class="project card">
+        <div class="cover" aria-hidden="true"></div>
+        <div class="content">
+          <h3>Content Management System (PHP)</h3>
+          <p class="muted">A CMS enabling admin-managed posts and streamlined publishing workflow. Focus on scalability, data security, improved customer experience, and automation.</p>
+          <span class="pill">PHP</span>
+          <span class="pill">MySQL</span>
+          <span class="pill">Admin Dashboard</span>
+        </div>
+      </article>
+      <article class="project card">
+        <div class="cover" style="background-image:linear-gradient(135deg, rgba(110,94,247,.35), rgba(21,184,255,.35)), url('https://images.unsplash.com/photo-1515169067865-5387ec356754?q=80&w=1200&auto=format&fit=crop');"></div>
+        <div class="content">
+          <h3>E‑Commerce Website (HTML/CSS/JS)</h3>
+          <p class="muted">Responsive shopping experience with cart, product filters (Men/Women/Kids), size options, add/remove items, and live total updates across mobile, tablet, and desktop.</p>
+          <span class="pill">HTML</span>
+          <span class="pill">CSS</span>
+          <span class="pill">JavaScript</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- HOBBIES & LANGUAGES -->
+  <section class="reveal">
+    <h2 class="section-title">Beyond Code</h2>
+    <p class="section-sub">Hobbies & Languages</p>
+    <div class="grid-3">
+      <div class="card center"><i class="fa-solid fa-terminal"></i> Coding</div>
+      <div class="card center"><i class="fa-solid fa-cricket-bat-ball"></i> Cricket</div>
+      <div class="card center"><i class="fa-solid fa-plane"></i> Traveling</div>
+    </div>
+    <div style="height:14px"></div>
+    <div class="grid-3">
+      <div class="card"><strong>English</strong><div class="meter"><span style="width:90%"></span></div></div>
+      <div class="card"><strong>Hindi</strong><div class="meter"><span style="width:85%"></span></div></div>
+      <div class="card"><strong>Marathi</strong><div class="meter"><span style="width:95%"></span></div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal">
+    <h2 class="section-title">Contact</h2>
+    <p class="section-sub">Let's build something great</p>
+    <div class="contact">
+      <div class="card">
+        <p><i class="fa-regular fa-envelope"></i> <strong>Email:</strong> <a href="mailto:gosavichaitanya309@gmail.com">gosavichaitanya309@gmail.com</a></p>
+        <p><i class="fa-solid fa-square-phone"></i> <strong>Phone:</strong> <a href="tel:+918975402728">+91 8975402728</a></p>
+        <p><i class="fa-brands fa-linkedin"></i> <strong>LinkedIn:</strong> <a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/chaitanya-gosavi-924859189/">/in/chaitanya-gosavi-924859189</a></p>
+        <p class="muted">Available for entry-level Software Engineer roles, internships, and freelance web projects.</p>
+      </div>
+      <form class="card" action="mailto:gosavichaitanya309@gmail.com" method="post" enctype="text/plain">
+        <input class="input" type="text" name="name" placeholder="Your Name" required>
+        <input class="input" type="email" name="email" placeholder="Your Email" required>
+        <textarea class="input" name="message" rows="5" placeholder="Your Message" required></textarea>
+        <button class="btn btn-primary" type="submit"><i class="fa-regular fa-paper-plane"></i> Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Chaitanya Gosavi • All Rights Reserved
+  </footer>
+
+  <button id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script>
+    // YEAR
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // MOBILE MENU
+    const menuBtn = document.querySelector('.menu-btn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const visible = mobileMenu.style.display === 'block';
+      mobileMenu.style.display = visible ? 'none' : 'block';
+    });
+    mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mobileMenu.style.display='none'}));
+
+    // INTERSECTION OBSERVER (reveal on scroll)
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){ entry.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    // Typed text effect (no external lib)
+    const typedEl = document.querySelector('.typed');
+    const words = [
+      'Java • Spring Boot',
+      'JavaScript • React-JS',
+      'MySQL • SQL',
+      'Clean, Responsive UI'
+    ];
+    let wi = 0, ci = 0, deleting = false;
+    function typeLoop(){
+      const word = words[wi % words.length];
+      typedEl.textContent = word.slice(0, ci) + (ci % 2 === 0 ? '|' : '');
+      if(!deleting){
+        ci++;
+        if(ci > word.length){ deleting = true; setTimeout(typeLoop, 900); return; }
+      } else {
+        ci--;
+        if(ci === 0){ deleting = false; wi++; }
+      }
+      setTimeout(typeLoop, deleting ? 40 : 80);
+    }
+    typeLoop();
+
+    // Back to top button
+    const backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      backBtn.style.display = window.scrollY > 500 ? 'block' : 'none';
+    });
+    backBtn.addEventListener('click', () => window.scrollTo({top: 0, behavior:'smooth'}));
+  </script>
+</body>
+</html>
